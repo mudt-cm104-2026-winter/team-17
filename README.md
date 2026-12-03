@@ -45,9 +45,7 @@ No real names: this repository is public. -->
 
 ## Sources
 
-<!-- One entry per source, added on the day you use it:
-- 2026-11-05: <title or link>, used for <what>
--->
+2026-12-03 Assignment sheet "Team Project and Assessment 1" used for Requirements and checklist.
 
 ## Use of AI
 
