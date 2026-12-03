@@ -9,4 +9,4 @@ Example:
 ## Unreleased
 
 - Start from the repository template
-- Entries can be edited (#A)
+- Entries can be edited (#29)
