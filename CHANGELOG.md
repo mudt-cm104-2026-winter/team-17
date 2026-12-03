@@ -9,4 +9,8 @@ Example:
 ## Unreleased
 
 - Start from the repository template
+
 - Entries can be sorted by rating (#31)
+
+- Entries can be edited (#29)
+
