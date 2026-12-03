@@ -27,6 +27,7 @@ The entries are kept in memory: after a restart the list is empty again.
 No real names: this repository is public. -->
 
 | GitHub | Role |
+|---|---|
 | Ssedaat | reviews and fixes |
 | kadirefeekinci | coding |
 | jonnyt296-cmd | Coding and testing |
