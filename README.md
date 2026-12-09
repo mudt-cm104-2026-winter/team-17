@@ -8,6 +8,23 @@ this is where you can write down the movie or book you've seen/read and rate the
 
 ## How to run it
 
+### With Docker
+
+```bash
+docker run -d --name things -p 8080:8000 ssedaat/team-17:v1
+```
+
+Then open http://localhost:8080 in your browser.
+
+Alternatively, build the image yourself:
+
+```bash
+docker build -t things:dev .
+docker run -d --name things -p 8080:8000 things:dev
+```
+
+### Without Docker
+
 You need Python 3.10 or newer.
 
 ```bash
