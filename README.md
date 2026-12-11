@@ -70,3 +70,4 @@ No real names: this repository is public. -->
 
 2026-11-25: Claude, used for adding features, checked by running the application.
 2026-11-25: Claude, guidance for git terminal codes, checked by reviewing the github repositories
+2026-12-11: ssedaat, LLM(Claude), used for troubleshooting docker commands, checked by running docker containers locally.
