@@ -8,19 +8,28 @@ this is where you can write down the movie or book you've seen/read and rate the
 
 ## How to run it
 
-### With Docker
+### With Docker Compose
+
+On the first run, create the environment file:
 
 ```bash
-docker run -d --name things -p 8080:8000 ssedaat/team-17:v1
+cp .env.example .env
 ```
 
-Then open http://localhost:8080 in your browser.
-
-Alternatively, build the image yourself:
+Start the stack:
 
 ```bash
-docker build -t things:dev .
-docker run -d --name things -p 8080:8000 things:dev
+docker compose up -d
+```
+
+Open http://localhost:8080 in your browser.
+
+The application image is `ssedaat/team-17:stage-2`.
+
+To stop the stack:
+
+```bash
+docker compose down
 ```
 
 ### Without Docker
