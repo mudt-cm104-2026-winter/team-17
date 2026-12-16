@@ -45,7 +45,7 @@ uvicorn app.main:app --reload
 
 Then open http://127.0.0.1:8000 in your browser. Stop it with `Ctrl+C`.
 
-The entries are kept in memory: after a restart the list is empty again.
+The entries are kept in docker so even after a restart, they are being kept.
 
 ## Team
 
