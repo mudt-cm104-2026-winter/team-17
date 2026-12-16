@@ -25,6 +25,13 @@ app = FastAPI(title="Movie and Books ratings")
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 templates = Jinja2Templates(directory=HERE / "templates")
 SORT_OPTIONS = ("title", "rating_asc", "rating_desc")
+@app.get("/health")
+def health():
+    try:
+        storage.ping()
+    except Exception:
+        raise HTTPException(status_code=503, detail="Database unavailable")
+    return {"status": "ok"}
 
 
 def valid_sort(sort):
