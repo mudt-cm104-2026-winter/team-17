@@ -30,6 +30,28 @@ SORT_OPTIONS = ("title", "rating_asc", "rating_desc")
 def valid_sort(sort):
     return sort if sort in SORT_OPTIONS else "title"
 
+
+def rating_sort_key(value, descending=False):
+    try:
+        rating = float(value)
+    except (TypeError, ValueError):
+        return (1, str(value).casefold())
+    return (0, -rating if descending else rating)
+
+
+def sorted_entries(sort_by="title"):
+    """Return all entries sorted by title or rating."""
+    entries = storage.all_entries()
+    if sort_by == "rating_asc":
+        entries.sort(key=lambda entry: rating_sort_key(entry["rating"]))
+    elif sort_by == "rating_desc":
+        entries.sort(
+            key=lambda entry: rating_sort_key(entry["rating"], descending=True)
+        )
+    else:
+        entries.sort(key=lambda entry: entry["thing"].casefold())
+    return entries
+
 def validate_rating(rating):
     rating = rating.strip()
 
@@ -56,7 +78,7 @@ def show_list(request: Request, sort: str = "title"):
     return templates.TemplateResponse(
         request,
         "index.html",
-        {"entries": storage.sorted_entries(sort), "sort": sort},
+        {"entries": sorted_entries(sort), "sort": sort},
     )
 
 
@@ -71,7 +93,7 @@ def add(thing: str = Form(...), rating: str = Form(...)):
 @app.get("/edit/{entry_id}")
 def edit_form(request: Request, entry_id: int, sort: str = "title"):
     """Show the form for editing an existing rating."""
-    entry = storage.entry_by_id(entry_id)
+    entry = storage.get_entry(entry_id)
     if entry is None:
         raise HTTPException(status_code=404, detail="Rating not found")
     sort = valid_sort(sort)
@@ -88,7 +110,10 @@ def edit(
     sort: str = Form("title"),
 ):
     """Update an existing rating and return to the current sort order."""
-    if not storage.update_entry(entry_id, thing.strip(), validate_rating(rating)):
+    entry = storage.update_entry(
+        entry_id, thing=thing.strip(), rating=validate_rating(rating)
+    )
+    if entry is None:
         raise HTTPException(status_code=404, detail="Rating not found")
     return RedirectResponse(f"/?sort={valid_sort(sort)}", status_code=303)
 
@@ -96,6 +121,6 @@ def edit(
 @app.post("/remove")
 def remove(entry_id: int = Form(...), sort: str = Form("title")):
     """Remove an entry and return to the current sort order."""
-    if not storage.remove_entry(entry_id):
+    if not storage.delete_entry(entry_id):
         raise HTTPException(status_code=404, detail="Rating not found")
     return RedirectResponse(f"/?sort={valid_sort(sort)}", status_code=303)
