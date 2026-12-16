@@ -85,3 +85,7 @@ No real names: this repository is public. -->
 2026-11-25: Claude, guidance for git terminal codes, checked by reviewing the github repositories
 2026-12-11: ssedaat, LLM(Claude), used for troubleshooting docker commands, checked by running docker containers locally.
 2026-12-16: kadirefeekinci, Claude, for overviewing files and fixing a coding mistake
+2026-12-09: jonnyt296-cmd, ChatGPT, used for understanding Dockerfile instructions, image caching and drafting container documentation, checked by building and running the application.
+2026-12-15: jonnyt296-cmd, ChatGPT, used for guidance on Docker Compose dependencies and restart policies, checked by validating the configuration and running the containers.
+2026-12-16: jonnyt296-cmd, ChatGPT, used for troubleshooting container restarts and drafting operations documentation, architecture documentation and README instructions, checked against the Compose configuration and local container tests.
+2026-12-16: jonnyt296-cmd, ChatGPT, used for implementing database-aware healthchecks and Git workflow guidance, checked by testing normal operation, database failure and recovery, and verifying GitHub pull requests.
