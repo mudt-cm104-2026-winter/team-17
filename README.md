@@ -10,6 +10,7 @@ this is where you can write down the movie or book you've seen/read and rate the
 
 ### With Docker Compose
 
+The entries are stored in Postgres in a named volume, so they survive docker compose down and up
 On the first run, create the environment file:
 
 ```bash
@@ -33,6 +34,8 @@ docker compose down
 ```
 
 ### Without Docker
+
+his way needs a running Postgres and the variable DATABASE_URL
 
 You need Python 3.10 or newer.
 
@@ -73,6 +76,7 @@ No real names: this repository is public. -->
 ## Sources
 
 2026-12-03 Assignment sheet "Team Project and Assessment 1" used for Requirements and checklist.
+2026-12-16 Docker documentation from session 07 material provided with storage.py
 
 ## Use of AI
 
@@ -80,3 +84,4 @@ No real names: this repository is public. -->
 2026-11-25: Claude, used for adding features, checked by running the application.
 2026-11-25: Claude, guidance for git terminal codes, checked by reviewing the github repositories
 2026-12-11: ssedaat, LLM(Claude), used for troubleshooting docker commands, checked by running docker containers locally.
+2026-12-16: kadirefeekinci, Claude, for overviewing files and fixing a coding mistake
