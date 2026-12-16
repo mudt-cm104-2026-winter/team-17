@@ -1,6 +1,7 @@
 services:
   db:
     image: postgres:16
+    restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -11,8 +12,11 @@ services:
   app:
     build: .
     image: ssedaat/team-17:stage-2
+    restart: unless-stopped
     ports:
       - "8080:8000"
+    depends_on:
+      - db
 
 volumes:
   db-data:
