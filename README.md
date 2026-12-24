@@ -4,51 +4,57 @@ Movie and Book ratings
 
 ## What this is
 
-this is where you can write down the movie or book you've seen/read and rate them for other people's referal.
+this is where you can write down the movie or book you've seen/read and rate them for other people's referral.
 
 ## How to run it
 
 ### With Docker Compose
 
-The entries are stored in Postgres in a named volume, so they survive docker compose down and up
-On the first run, create the environment file:
+You need Docker Desktop (or Docker Engine with the Compose plugin).
+
+On the first run, create your environment file from the example. `.env` holds the database settings and is never committed:
 
 ```bash
 cp .env.example .env
 ```
 
-Start the stack:
+Start the stack (the app and the Postgres database):
 
 ```bash
 docker compose up -d
 ```
 
-Open http://localhost:8080 in your browser.
+Then open http://localhost:8080 in your browser. `docker compose ps` shows both services; `app` starts after `db` is healthy.
 
-The application image is `ssedaat/team-17:stage-2`.
+The application image is `ssedaat/team-17:stage-2`. If you changed the code and want to rebuild it, add `--build`:
 
-To stop the stack:
+```bash
+docker compose up -d --build
+```
+
+The entries are stored in Postgres in the named volume `db-data`, so they survive `docker compose down` and `docker compose up -d`.
+
+To stop the stack and keep the data:
 
 ```bash
 docker compose down
 ```
 
+`docker compose down -v` also deletes the volume, and with it all entries.
+
 ### Without Docker
 
-his way needs a running Postgres and the variable DATABASE_URL
-
-You need Python 3.10 or newer.
+This way needs a running Postgres database and the environment variable `DATABASE_URL`. You also need Python 3.10 or newer.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+export DATABASE_URL=postgresql://things:change-me@localhost:5432/things
 uvicorn app.main:app --reload
 ```
 
-Then open http://127.0.0.1:8000 in your browser. Stop it with `Ctrl+C`.
-
-The entries are kept in docker so even after a restart, they are being kept.
+Replace the user, password and database name in `DATABASE_URL` with the ones of your own Postgres. Then open http://127.0.0.1:8000 in your browser. Stop it with `Ctrl+C`.
 
 ## Team
 
