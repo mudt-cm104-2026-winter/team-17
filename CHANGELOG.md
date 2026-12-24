@@ -6,6 +6,8 @@ Example:
 - Entries can be deleted (#7)
 -->
 
+- README explains how to run the stack with Docker Compose (#71)
+
 ## Unreleased
 
 - Start from the repository template
